@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Usage: ./smoke.sh <framework>  -- run one implementation unmodified.
 root=$(cd "$(dirname "$0")" && pwd)
 d=$(mktemp -d) && cp -r "$root/frameworks/$1/." "$d" && cd "$d" &&
