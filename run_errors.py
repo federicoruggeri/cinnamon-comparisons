@@ -9,7 +9,9 @@ cinnamon also writes `rejected` when resolution excludes a configuration and
 states why. The first stage without its marker is where the error was caught.
 """
 
+import importlib.metadata
 import json
+import platform
 import os
 import shutil
 import subprocess
@@ -57,6 +59,18 @@ def run_case(framework: str, mutation) -> dict:
     return {"stage": stage, "runs_completed": ran, "rejected": reasons, "stderr_tail": tail}
 
 
+PACKAGES = ("cinnamon-core", "hydra-core", "omegaconf", "gin-config", "fiddle",
+            "jsonargparse", "confection", "catalogue", "pydantic")
+
+
+def environment() -> dict:
+    """Versions that produced the results; a git install also records its commit."""
+    versions = {name: importlib.metadata.version(name) for name in PACKAGES}
+    direct = importlib.metadata.distribution("cinnamon-core").read_text("direct_url.json")
+    commit = json.loads(direct).get("vcs_info", {}).get("commit_id") if direct else None
+    return {"python": platform.python_version(), "packages": versions, "cinnamon_commit": commit}
+
+
 def main() -> None:
     results = {}
     for framework, cases in MUTATIONS.items():
@@ -68,7 +82,9 @@ def main() -> None:
         }
         print(framework, {e: (r or {}).get("stage", "n.a.") for e, r in results[framework].items()})
     RESULTS.mkdir(exist_ok=True)
-    (RESULTS / "errors.json").write_text(json.dumps(results, indent=2) + "\n")
+    (RESULTS / "errors.json").write_text(
+        json.dumps({"environment": environment(), "results": results}, indent=2) + "\n"
+    )
 
     header = "| Framework | " + " | ".join(ERRORS) + " |"
     lines = [header, "|" + "---|" * (len(ERRORS) + 1)]

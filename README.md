@@ -9,9 +9,10 @@ Python configuration frameworks, for the cinnamon software paper.
 uv sync
 ```
 
-`uv.lock` pins every framework version. The versions measured are cinnamon-core
-2.3.0, hydra-core 1.3.8 (omegaconf 2.3.1), gin-config 0.5.0, fiddle 0.3.1,
-jsonargparse 4.53.0 and confection 1.3.4, on Python 3.13.
+`uv.lock` pins every framework version, and `results/errors.json` records the
+versions and the cinnamon commit that produced each result. cinnamon is pinned to
+an unreleased commit of `main` that contains strict configuration validation
+(nlp-unibo/cinnamon#74), until the 3.0.0 release.
 
 ## Error-detection benchmark
 

@@ -2,7 +2,7 @@
 
 | Framework | E1 | E2 | E3 | E4 | E5 | E6 |
 |---|---|---|---|---|---|---|
-| cinnamon | not detected | load | load | load | load | load |
+| cinnamon | load | load | load | load | load | load |
 | hydra_yaml | build | run | not detected | not detected | load | not detected, 2 runs completed |
 | hydra_structured | load | load | not detected | not detected | load | not detected, 2 runs completed |
 | gin | load | run | not detected | not detected | load | n.a. |

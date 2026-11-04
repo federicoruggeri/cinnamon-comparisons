@@ -1,338 +1,359 @@
 {
-  "cinnamon": {
-    "E1": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
+  "environment": {
+    "python": "3.13.15",
+    "packages": {
+      "cinnamon-core": "2.3.0",
+      "hydra-core": "1.3.8",
+      "omegaconf": "2.3.1",
+      "gin-config": "0.5.0",
+      "fiddle": "0.3.1",
+      "jsonargparse": "4.53.0",
+      "confection": "1.3.4",
+      "catalogue": "2.0.10",
+      "pydantic": "2.14.2"
     },
-    "E2": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "pydantic_core._pydantic_core.ValidationError: 1 validation error for LoaderConfig",
-        "batch_size",
-        "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]"
-      ]
+    "cinnamon_commit": "616878636a9d6d626c38c5f0fd020cf23982320b"
+  },
+  "results": {
+    "cinnamon": {
+      "E1": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
+          "hiden_size",
+          "Extra inputs are not permitted [type=extra_forbidden, input_value=128, input_type=int]"
+        ]
+      },
+      "E2": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "pydantic_core._pydantic_core.ValidationError: 1 validation error for LoaderConfig",
+          "batch_size",
+          "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]"
+        ]
+      },
+      "E3": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
+          "dropout",
+          "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
+        ]
+      },
+      "E4": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [
+          "Condition heads_divide_hidden failed!"
+        ],
+        "stderr_tail": []
+      },
+      "E5": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "Did you mean:",
+          "- name=transformer--namespace=cmp",
+          "(name 'transformr' -> 'transformer')"
+        ]
+      },
+      "E6": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "Did you mean:",
+          "- name=transformer--namespace=cmp",
+          "(drop tags ['dropout=1.5'])"
+        ]
+      }
     },
-    "E3": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
-        "dropout",
-        "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
-      ]
+    "hydra_yaml": {
+      "E1": {
+        "stage": "build",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "Error in call to target 'common.components.Model':",
+          "TypeError(\"Model.__init__() got an unexpected keyword argument 'hiden_size'. Did you mean 'hidden_size'?\")",
+          "full_key: task.model"
+        ]
+      },
+      "E2": {
+        "stage": "run",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
+          "for i in range(0, n, self.batch_size)",
+          "TypeError: 'str' object cannot be interpreted as an integer"
+        ]
+      },
+      "E3": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E4": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E5": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "provider=hydra, path=pkg://hydra.conf",
+          "provider=main, path=file:///tmp/tmpia3b35fd/hydra_yaml/conf",
+          "provider=schema, path=structured://"
+        ]
+      },
+      "E6": {
+        "stage": "not detected",
+        "runs_completed": 2,
+        "rejected": [],
+        "stderr_tail": []
+      }
     },
-    "E4": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [
-        "Condition heads_divide_hidden failed!"
-      ],
-      "stderr_tail": []
+    "hydra_structured": {
+      "E1": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "Key 'hiden_size' not in 'ModelSchema'",
+          "full_key: model.hiden_size",
+          "object_type=ModelSchema"
+        ]
+      },
+      "E2": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "Value 'sixteen' of type 'str' could not be converted to Integer",
+          "full_key: loader.batch_size",
+          "object_type=LoaderSchema"
+        ]
+      },
+      "E3": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E4": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E5": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "provider=hydra, path=pkg://hydra.conf",
+          "provider=main, path=file:///tmp/tmpnsk27qo7/hydra_structured/conf",
+          "provider=schema, path=structured://"
+        ]
+      },
+      "E6": {
+        "stage": "not detected",
+        "runs_completed": 2,
+        "rejected": [],
+        "stderr_tail": []
+      }
     },
-    "E5": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "Did you mean:",
-        "- name=transformer--namespace=cmp",
-        "(name 'transformr' -> 'transformer')"
-      ]
+    "gin": {
+      "E1": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "ValueError: Configurable 'Model' doesn't have a parameter named 'hiden_size'.",
+          "In file \"config.gin\", line 4",
+          "Model.hiden_size = 128"
+        ]
+      },
+      "E2": {
+        "stage": "run",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
+          "for i in range(0, n, self.batch_size)",
+          "TypeError: 'str' object cannot be interpreted as an integer"
+        ]
+      },
+      "E3": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E4": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E5": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "ValueError: No configurable matching reference '@Modl()'.",
+          "In file \"config.gin\", line 9",
+          "Task.model = @Modl()"
+        ]
+      },
+      "E6": null
     },
-    "E6": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "Did you mean:",
-        "- name=transformer--namespace=cmp",
-        "(drop tags ['dropout=1.5'])"
-      ]
+    "fiddle": {
+      "E1": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "File \"/home/fruggeri/repositories/cinnamon-comparisons/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 195, in signature_binding",
+          "raise TypeError(f'Cannot bind arguments to {fn_or_cls}: {e}') from e",
+          "TypeError: Cannot bind arguments to <class 'common.components.Model'>: got an unexpected keyword argument 'hiden_size'"
+        ]
+      },
+      "E2": {
+        "stage": "run",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
+          "for i in range(0, n, self.batch_size)",
+          "TypeError: 'str' object cannot be interpreted as an integer"
+        ]
+      },
+      "E3": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E4": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E5": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "File \"/tmp/tmpg9nc6821/fiddle/experiment.py\", line 9, in task_config",
+          "return fdl.Config(Task, loader=loader, model=modl, epochs=2)",
+          "NameError: name 'modl' is not defined. Did you mean: 'model'?"
+        ]
+      },
+      "E6": null
+    },
+    "jsonargparse": {
+      "E1": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "error: Parser key \"task.model\":",
+          "Problem with given class_path 'common.components.Model':",
+          "Option 'hiden_size' is not accepted"
+        ]
+      },
+      "E2": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "Problem with given class_path 'common.components.DataLoader':",
+          "Parser key \"batch_size\":",
+          "Expected a <class 'int'>. Got value: sixteen"
+        ]
+      },
+      "E3": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E4": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E5": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "error: Parser key \"task.model\":",
+          "Problem with given class_path 'common.components.Modl':",
+          "module 'common.components' has no attribute 'Modl'"
+        ]
+      },
+      "E6": null
+    },
+    "confection": {
+      "E1": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "task.model -> hidden_size\tmissing required argument: 'hidden_size'",
+          "task.model -> hiden_size\tunexpected argument: 'hiden_size'",
+          "{'@models': 'transformer.v1', 'hiden_size': 128, 'num_heads': 8, 'dropout': 0.1}"
+        ]
+      },
+      "E2": {
+        "stage": "load",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "Config error for 'loader.v1'",
+          "task.loader -> batch_size\tat root: 'sixteen' is not <class 'int'>",
+          "{'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 'sixteen'}"
+        ]
+      },
+      "E3": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E4": {
+        "stage": "not detected",
+        "runs_completed": 1,
+        "rejected": [],
+        "stderr_tail": []
+      },
+      "E5": {
+        "stage": "build",
+        "runs_completed": 0,
+        "rejected": [],
+        "stderr_tail": [
+          "f\"Cant't find '{name}' in registry {current_namespace}. Available names: {available}\"",
+          ")",
+          "catalogue.RegistryError: Cant't find 'transformr.v1' in registry cmp -> models. Available names: transformer.v1"
+        ]
+      },
+      "E6": null
     }
-  },
-  "hydra_yaml": {
-    "E1": {
-      "stage": "build",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "Error in call to target 'common.components.Model':",
-        "TypeError(\"Model.__init__() got an unexpected keyword argument 'hiden_size'. Did you mean 'hidden_size'?\")",
-        "full_key: task.model"
-      ]
-    },
-    "E2": {
-      "stage": "run",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
-        "for i in range(0, n, self.batch_size)",
-        "TypeError: 'str' object cannot be interpreted as an integer"
-      ]
-    },
-    "E3": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E4": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E5": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "provider=hydra, path=pkg://hydra.conf",
-        "provider=main, path=file:///tmp/tmpzysbem6s/hydra_yaml/conf",
-        "provider=schema, path=structured://"
-      ]
-    },
-    "E6": {
-      "stage": "not detected",
-      "runs_completed": 2,
-      "rejected": [],
-      "stderr_tail": []
-    }
-  },
-  "hydra_structured": {
-    "E1": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "Key 'hiden_size' not in 'ModelSchema'",
-        "full_key: model.hiden_size",
-        "object_type=ModelSchema"
-      ]
-    },
-    "E2": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "Value 'sixteen' of type 'str' could not be converted to Integer",
-        "full_key: loader.batch_size",
-        "object_type=LoaderSchema"
-      ]
-    },
-    "E3": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E4": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E5": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "provider=hydra, path=pkg://hydra.conf",
-        "provider=main, path=file:///tmp/tmpe4jm8vrd/hydra_structured/conf",
-        "provider=schema, path=structured://"
-      ]
-    },
-    "E6": {
-      "stage": "not detected",
-      "runs_completed": 2,
-      "rejected": [],
-      "stderr_tail": []
-    }
-  },
-  "gin": {
-    "E1": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "ValueError: Configurable 'Model' doesn't have a parameter named 'hiden_size'.",
-        "In file \"config.gin\", line 4",
-        "Model.hiden_size = 128"
-      ]
-    },
-    "E2": {
-      "stage": "run",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
-        "for i in range(0, n, self.batch_size)",
-        "TypeError: 'str' object cannot be interpreted as an integer"
-      ]
-    },
-    "E3": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E4": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E5": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "ValueError: No configurable matching reference '@Modl()'.",
-        "In file \"config.gin\", line 9",
-        "Task.model = @Modl()"
-      ]
-    },
-    "E6": null
-  },
-  "fiddle": {
-    "E1": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "File \"/home/fruggeri/repositories/cinnamon-comparisons/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 195, in signature_binding",
-        "raise TypeError(f'Cannot bind arguments to {fn_or_cls}: {e}') from e",
-        "TypeError: Cannot bind arguments to <class 'common.components.Model'>: got an unexpected keyword argument 'hiden_size'"
-      ]
-    },
-    "E2": {
-      "stage": "run",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
-        "for i in range(0, n, self.batch_size)",
-        "TypeError: 'str' object cannot be interpreted as an integer"
-      ]
-    },
-    "E3": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E4": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E5": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "File \"/tmp/tmpt23se5xu/fiddle/experiment.py\", line 9, in task_config",
-        "return fdl.Config(Task, loader=loader, model=modl, epochs=2)",
-        "NameError: name 'modl' is not defined. Did you mean: 'model'?"
-      ]
-    },
-    "E6": null
-  },
-  "jsonargparse": {
-    "E1": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "error: Parser key \"task.model\":",
-        "Problem with given class_path 'common.components.Model':",
-        "Option 'hiden_size' is not accepted"
-      ]
-    },
-    "E2": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "Problem with given class_path 'common.components.DataLoader':",
-        "Parser key \"batch_size\":",
-        "Expected a <class 'int'>. Got value: sixteen"
-      ]
-    },
-    "E3": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E4": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E5": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "error: Parser key \"task.model\":",
-        "Problem with given class_path 'common.components.Modl':",
-        "module 'common.components' has no attribute 'Modl'"
-      ]
-    },
-    "E6": null
-  },
-  "confection": {
-    "E1": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "task.model -> hidden_size\tmissing required argument: 'hidden_size'",
-        "task.model -> hiden_size\tunexpected argument: 'hiden_size'",
-        "{'@models': 'transformer.v1', 'hiden_size': 128, 'num_heads': 8, 'dropout': 0.1}"
-      ]
-    },
-    "E2": {
-      "stage": "load",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "Config error for 'loader.v1'",
-        "task.loader -> batch_size\tat root: 'sixteen' is not <class 'int'>",
-        "{'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 'sixteen'}"
-      ]
-    },
-    "E3": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E4": {
-      "stage": "not detected",
-      "runs_completed": 1,
-      "rejected": [],
-      "stderr_tail": []
-    },
-    "E5": {
-      "stage": "build",
-      "runs_completed": 0,
-      "rejected": [],
-      "stderr_tail": [
-        "f\"Cant't find '{name}' in registry {current_namespace}. Available names: {available}\"",
-        ")",
-        "catalogue.RegistryError: Cant't find 'transformr.v1' in registry cmp -> models. Available names: transformer.v1"
-      ]
-    },
-    "E6": null
   }
 }
