@@ -1,0 +1,3 @@
+_target_: common.components.DataLoader
+folder: data/
+batch_size: 16

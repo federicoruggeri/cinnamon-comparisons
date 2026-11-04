@@ -1,0 +1,10 @@
+DataLoader.folder = 'data/'
+DataLoader.batch_size = 16
+
+Model.hidden_size = 64
+Model.num_heads = 8
+Model.dropout = 0.1
+
+Task.loader = @DataLoader()
+Task.model = @Model()
+Task.epochs = 2

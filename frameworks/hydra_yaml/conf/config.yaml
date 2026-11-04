@@ -1,0 +1,10 @@
+defaults:
+  - loader: default
+  - model: transformer
+  - _self_
+
+task:
+  _target_: common.components.Task
+  loader: ${loader}
+  model: ${model}
+  epochs: 2

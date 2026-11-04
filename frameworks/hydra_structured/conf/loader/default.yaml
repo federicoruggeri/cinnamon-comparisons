@@ -1,0 +1,6 @@
+defaults:
+  - loader_schema
+
+_target_: common.components.DataLoader
+folder: data/
+batch_size: 16
