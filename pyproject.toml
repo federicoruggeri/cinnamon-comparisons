@@ -4,9 +4,8 @@ version = "0.1.0"
 description = "Comparison of cinnamon with other Python configuration frameworks."
 requires-python = ">=3.13"
 dependencies = [
-    # Unreleased main with strict validation (nlp-unibo/cinnamon#74); switch to
-    # the 3.0.0 release once it is published.
-    "cinnamon-core @ git+https://github.com/nlp-unibo/cinnamon@616878636a9d6d626c38c5f0fd020cf23982320b",
+    # 3.1.1 rejects combinations whose dependency variant fails validation (E6).
+    "cinnamon-core>=3.1.1",
     "hydra-core",
     "gin-config",
     "fiddle",

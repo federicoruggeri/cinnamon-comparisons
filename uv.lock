@@ -56,7 +56,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "catalogue", specifier = ">=2.0.10" },
-    { name = "cinnamon-core", git = "https://github.com/nlp-unibo/cinnamon?rev=616878636a9d6d626c38c5f0fd020cf23982320b" },
+    { name = "cinnamon-core", specifier = ">=3.1.1" },
     { name = "confection" },
     { name = "fiddle" },
     { name = "gin-config" },
@@ -66,11 +66,15 @@ requires-dist = [
 
 [[package]]
 name = "cinnamon-core"
-version = "2.3.0"
-source = { git = "https://github.com/nlp-unibo/cinnamon?rev=616878636a9d6d626c38c5f0fd020cf23982320b#616878636a9d6d626c38c5f0fd020cf23982320b" }
+version = "3.1.2"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "networkx" },
     { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/75/33/37b50d07b873fbf5aa583712a3ccec1dbd9af8ecf46dcf31ee3203a242a5/cinnamon_core-3.1.2.tar.gz", hash = "sha256:fc122eac57ac7c65620289fd6854037520d4bb20dbb5e05630100f96ddcff872", size = 148474, upload-time = "2026-12-10T23:46:30.095Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ee/ae/90137b04bf49907e2aee722d96376dac058fb9b95c779b1b6a6d1ebe340a/cinnamon_core-3.1.2-py3-none-any.whl", hash = "sha256:eee42fb8de11be7f44717c5e29ee9730c19881a53fc5f6abcab544d5f573e06b", size = 75397, upload-time = "2026-12-10T23:46:28.757Z" },
 ]
 
 [[package]]
