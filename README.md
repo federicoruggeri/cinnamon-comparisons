@@ -11,9 +11,10 @@ uv sync
 
 `uv.lock` pins every framework version, and `results/errors.json` records the
 versions that produced each result and where cinnamon was installed from.
-The benchmark requires cinnamon 3.1.1 or later: earlier releases stop resolution
-when a dependency variant fails Pydantic validation (E6), instead of rejecting the
-combination. `uv.lock` pins the 3.1.2 release from PyPI.
+The error benchmark requires cinnamon 3.1.1 or later: earlier releases stop
+resolution when a dependency variant fails Pydantic validation (E6), instead of
+rejecting the combination. The sweep benchmark requires 3.1.3, which resolves a
+wide sweep in time close to linear. `uv.lock` pins the 3.1.3 release from PyPI.
 
 ## Error-detection benchmark
 
@@ -69,6 +70,23 @@ each case, machine-local paths replaced by placeholders) and `results/errors.md`
   frameworks.
 - confection 1.3.4 accepts the declared Pydantic ranges but does not enforce them;
   see the docstring of `frameworks/confection/registered.py`.
+
+## Sweep-cost benchmark
+
+```bash
+uv run python run_sweep_cost.py
+```
+
+The sweep varies the dropout of the pipeline model over N values (10, 100 and
+1,000), so every library produces N pipeline configurations. The timed region
+starts after imports and ends when every configuration is produced and
+validated, before any component is constructed: `Registry.build` for cinnamon,
+which also checks ranges and conditions, and one `compose` call per value for
+both Hydra implementations, which excludes launching the runs of a multirun.
+Each measurement runs in a fresh process, and the median of five runs is
+reported in `results/sweep_cost.json` and `results/sweep_cost.md`. Gin, Fiddle,
+jsonargparse and Confection are not timed, since their implementations exercise
+no sweep.
 
 ## Feature comparison
 

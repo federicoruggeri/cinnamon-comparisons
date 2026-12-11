@@ -5,7 +5,8 @@ description = "Comparison of cinnamon with other Python configuration frameworks
 requires-python = ">=3.13"
 dependencies = [
     # 3.1.1 rejects combinations whose dependency variant fails validation (E6).
-    "cinnamon-core>=3.1.1",
+    # 3.1.3 resolves a wide sweep in time close to linear (run_sweep_cost.py).
+    "cinnamon-core>=3.1.3",
     "hydra-core",
     "gin-config",
     "fiddle",

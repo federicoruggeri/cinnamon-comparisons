@@ -1,0 +1,71 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "packages": {
+      "cinnamon-core": "3.1.3",
+      "hydra-core": "1.3.8",
+      "omegaconf": "2.3.1",
+      "gin-config": "0.5.0",
+      "fiddle": "0.3.1",
+      "jsonargparse": "4.53.0",
+      "confection": "1.3.4",
+      "catalogue": "2.0.10",
+      "pydantic": "2.14.2"
+    },
+    "cinnamon_source": "PyPI"
+  },
+  "repetitions": 5,
+  "results": {
+    "cinnamon": [
+      {
+        "configurations": 10,
+        "median_seconds": 0.007611051001731539,
+        "ms_per_configuration": 0.7611051001731539
+      },
+      {
+        "configurations": 100,
+        "median_seconds": 0.04183986100179027,
+        "ms_per_configuration": 0.4183986100179027
+      },
+      {
+        "configurations": 1000,
+        "median_seconds": 0.6341850949975196,
+        "ms_per_configuration": 0.6341850949975196
+      }
+    ],
+    "hydra_yaml": [
+      {
+        "configurations": 10,
+        "median_seconds": 0.25119859199912753,
+        "ms_per_configuration": 25.119859199912753
+      },
+      {
+        "configurations": 100,
+        "median_seconds": 2.4167741460005345,
+        "ms_per_configuration": 24.167741460005345
+      },
+      {
+        "configurations": 1000,
+        "median_seconds": 24.4237351160009,
+        "ms_per_configuration": 24.4237351160009
+      }
+    ],
+    "hydra_structured": [
+      {
+        "configurations": 10,
+        "median_seconds": 0.2678820959990844,
+        "ms_per_configuration": 26.78820959990844
+      },
+      {
+        "configurations": 100,
+        "median_seconds": 2.5975800460000755,
+        "ms_per_configuration": 25.975800460000755
+      },
+      {
+        "configurations": 1000,
+        "median_seconds": 26.471699421002995,
+        "ms_per_configuration": 26.471699421002995
+      }
+    ]
+  }
+}
