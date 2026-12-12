@@ -6,13 +6,13 @@ from hydra.utils import instantiate
 from common.events import mark
 
 
-@hydra.main(version_base=None, config_path="conf", config_name="config")
+@hydra.main(version_base=None, config_path="conf", config_name="study")
 def main(cfg) -> None:
     mark("loaded")
     task = instantiate(cfg.task)
     mark("built")
     task.run()
-    mark("ran")
+    mark("ran", epochs=task.epochs)
 
 
 if __name__ == "__main__":

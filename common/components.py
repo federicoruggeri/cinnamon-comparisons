@@ -1,8 +1,8 @@
-"""The pipeline every framework configures.
+"""The pipeline that every implementation configures.
 
-These classes are shared verbatim by all implementations and import no framework.
-They validate nothing on purpose: the benchmark measures what the configuration
-layer catches, so any check here would hide the framework's behaviour.
+Every implementation uses these classes unchanged, and they import no
+configuration library. They validate nothing, since the benchmark measures what
+the configuration layer catches, and a check here would hide that behaviour.
 """
 
 import random

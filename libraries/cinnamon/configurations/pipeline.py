@@ -29,6 +29,10 @@ class TaskConfig(Configuration):
     epochs: int = Param(2, ge=1)
 
 
+class StudyTaskConfig(TaskConfig):
+    epochs: int = Param(5, ge=1)
+
+
 @register
 def register_pipeline():
     Registry.register_configuration(
@@ -40,6 +44,6 @@ def register_pipeline():
         name="transformer", namespace=NAMESPACE, component="common.components.Model",
     )
     Registry.register_configuration(
-        TaskConfig(epochs=2),
+        StudyTaskConfig(),
         name="task", namespace=NAMESPACE, component="cmn_components.KeyedTask",
     )

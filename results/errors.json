@@ -2,7 +2,7 @@
   "environment": {
     "python": "3.13.15",
     "packages": {
-      "cinnamon-core": "2.3.0",
+      "cinnamon-core": "3.1.3",
       "hydra-core": "1.3.8",
       "omegaconf": "2.3.1",
       "gin-config": "0.5.0",
@@ -12,348 +12,1032 @@
       "catalogue": "2.0.10",
       "pydantic": "2.14.2"
     },
-    "cinnamon_commit": "616878636a9d6d626c38c5f0fd020cf23982320b"
+    "cinnamon_source": "PyPI"
   },
   "results": {
-    "cinnamon": {
-      "E1": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
-          "hiden_size",
-          "Extra inputs are not permitted [type=extra_forbidden, input_value=128, input_type=int]"
-        ]
+    "plain": {
+      "cinnamon": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
+            "hiden_size",
+            "Extra inputs are not permitted [type=extra_forbidden, input_value=128, input_type=int]"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for LoaderConfig",
+            "batch_size",
+            "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]"
+          ]
+        },
+        "E3": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
+            "dropout",
+            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
+          ]
+        },
+        "E4": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [
+            "Condition heads_divide_hidden failed!"
+          ],
+          "stderr_tail": []
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Did you mean:",
+            "- name=transformer--namespace=cmp",
+            "(name 'transformr' -> 'transformer')"
+          ]
+        },
+        "E6": {
+          "stage": "load",
+          "runs_completed": 1,
+          "rejected": [
+            "Dependency name=transformer--tags=['dropout=1.5']--namespace=cmp is invalid: 1 validation error for ModelConfig\ndropout\n  Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than"
+          ],
+          "stderr_tail": []
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/registry.py\", line 2213, in instantiate",
+            "component = component_class(**component_args)",
+            "TypeError: KeyedTask.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/utility/registration.py\", line 371, in import_class_from_string",
+            "target = getattr(target, attribute)",
+            "AttributeError: module 'common.components' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
+        }
       },
-      "E2": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "pydantic_core._pydantic_core.ValidationError: 1 validation error for LoaderConfig",
-          "batch_size",
-          "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]"
-        ]
+      "hydra_yaml": {
+        "E1": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error in call to target 'common.components.Model':",
+            "TypeError(\"Model.__init__() got an unexpected keyword argument 'hiden_size'. Did you mean 'hidden_size'?\")",
+            "full_key: task.model"
+          ]
+        },
+        "E2": {
+          "stage": "run",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/common/components.py\", line 19, in batches",
+            "for i in range(0, n, self.batch_size)",
+            "TypeError: 'str' object cannot be interpreted as an integer"
+          ]
+        },
+        "E3": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E4": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "provider=hydra, path=pkg://hydra.conf",
+            "provider=main, path=file://<work>/conf",
+            "provider=schema, path=structured://"
+          ]
+        },
+        "E6": {
+          "stage": "not detected",
+          "runs_completed": 2,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error in call to target 'common.components.Task':",
+            "TypeError(\"Task.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?\")",
+            "full_key: task"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
+          ]
+        }
       },
-      "E3": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
-          "dropout",
-          "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
-        ]
+      "hydra_structured": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: model.hiden_size",
+            "reference_type=ModelSchema",
+            "object_type=ModelSchema"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: loader.batch_size",
+            "reference_type=LoaderSchema",
+            "object_type=LoaderSchema"
+          ]
+        },
+        "E3": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
+          ]
+        },
+        "E4": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: The number of heads must divide the hidden size"
+          ]
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "provider=hydra, path=pkg://hydra.conf",
+            "provider=main, path=file://<work>/conf",
+            "provider=schema, path=structured://"
+          ]
+        },
+        "E6": {
+          "stage": "load",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
+          ]
+        },
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: task.epcohs",
+            "reference_type=TaskSchema",
+            "object_type=TaskSchema"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
+          ]
+        }
       },
-      "E4": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [
-          "Condition heads_divide_hidden failed!"
-        ],
-        "stderr_tail": []
+      "gin": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Model.hiden_size = 128",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
+          ]
+        },
+        "E2": {
+          "stage": "run",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/common/components.py\", line 19, in batches",
+            "for i in range(0, n, self.batch_size)",
+            "TypeError: 'str' object cannot be interpreted as an integer"
+          ]
+        },
+        "E3": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E4": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Task.model = @Modl()",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "ValueError: Configurable 'Task' doesn't have a parameter named 'epcohs'.",
+            "In file \"study.gin\", line 3",
+            "Task.epcohs = 5"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 7, in <module>",
+            "gin.external_configurable(components.DataLoder)",
+            "AttributeError: module 'common.components' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
+        }
       },
-      "E5": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "Did you mean:",
-          "- name=transformer--namespace=cmp",
-          "(name 'transformr' -> 'transformer')"
-        ]
+      "fiddle": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 195, in signature_binding",
+            "raise TypeError(f'Cannot bind arguments to {fn_or_cls}: {e}') from e",
+            "TypeError: Cannot bind arguments to <class 'common.components.Model'>: got an unexpected keyword argument 'hiden_size'"
+          ]
+        },
+        "E2": {
+          "stage": "run",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/common/components.py\", line 19, in batches",
+            "for i in range(0, n, self.batch_size)",
+            "TypeError: 'str' object cannot be interpreted as an integer"
+          ]
+        },
+        "E3": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E4": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/experiment.py\", line 9, in task_config",
+            "return fdl.Config(Task, loader=loader, model=modl, epochs=2)",
+            "NameError: name 'modl' is not defined. Did you mean: 'model'?"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 320, in validate_param_name",
+            "raise AttributeError(err_msg)",
+            "AttributeError: No parameter named 'epcohs' exists for <class 'common.components.Task'>; valid parameter names: loader, model, epochs."
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/experiment.py\", line 3, in <module>",
+            "from common.components import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.components' (<repository>/common/components.py)"
+          ]
+        }
       },
-      "E6": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "Did you mean:",
-          "- name=transformer--namespace=cmp",
-          "(drop tags ['dropout=1.5'])"
-        ]
+      "jsonargparse": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.model\":",
+            "Problem with given class_path 'common.components.Model':",
+            "Option 'hiden_size' is not accepted"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Problem with given class_path 'common.components.DataLoader':",
+            "Parser key \"batch_size\":",
+            "Expected a <class 'int'>. Got value: sixteen"
+          ]
+        },
+        "E3": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E4": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.model\":",
+            "Problem with given class_path 'common.components.Modl':",
+            "module 'common.components' has no attribute 'Modl'"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "--task.epochs EPOCHS [--config CONFIG]",
+            "tip: For details of accepted options run: child.py --help",
+            "error: Group 'task' does not accept option 'epcohs'"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.loader\":",
+            "Problem with given class_path 'common.components.DataLoder':",
+            "module 'common.components' has no attribute 'DataLoder'"
+          ]
+        }
+      },
+      "confection": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "task.model -> hidden_size\tmissing required argument: 'hidden_size'",
+            "task.model -> hiden_size\tunexpected argument: 'hiden_size'",
+            "{'@models': 'transformer.v1', 'hiden_size': 128, 'num_heads': 8, 'dropout': 0.1}"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Config error for 'loader.v1'",
+            "task.loader -> batch_size\tat root: 'sixteen' is not <class 'int'>",
+            "{'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 'sixteen'}"
+          ]
+        },
+        "E3": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E4": {
+          "stage": "not detected",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": []
+        },
+        "E5": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "f\"Cant't find '{name}' in registry {current_namespace}. Available names: {available}\"",
+            ")",
+            "catalogue.RegistryError: Cant't find 'transformr.v1' in registry cmp -> models. Available names: transformer.v1"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Config error for 'task.v1'",
+            "task -> epcohs\tunexpected argument: 'epcohs'",
+            "{'epcohs': 5, 'loader': {'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 16}, 'model': {'@models': 'transformer.v1', 'hidden_size': 64, 'num_heads': 8, 'dropout': 0.1}, '@tasks': 'task.v1', 'epochs': 2}"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/registered.py\", line 15, in <module>",
+            "from common.components import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.components' (<repository>/common/components.py)"
+          ]
+        }
       }
     },
-    "hydra_yaml": {
-      "E1": {
-        "stage": "build",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "Error in call to target 'common.components.Model':",
-          "TypeError(\"Model.__init__() got an unexpected keyword argument 'hiden_size'. Did you mean 'hidden_size'?\")",
-          "full_key: task.model"
-        ]
+    "declared": {
+      "cinnamon": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
+            "hiden_size",
+            "Extra inputs are not permitted [type=extra_forbidden, input_value=128, input_type=int]"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for LoaderConfig",
+            "batch_size",
+            "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]"
+          ]
+        },
+        "E3": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig",
+            "dropout",
+            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
+          ]
+        },
+        "E4": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [
+            "Condition heads_divide_hidden failed!"
+          ],
+          "stderr_tail": []
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Did you mean:",
+            "- name=transformer--namespace=cmp",
+            "(name 'transformr' -> 'transformer')"
+          ]
+        },
+        "E6": {
+          "stage": "load",
+          "runs_completed": 1,
+          "rejected": [
+            "Dependency name=transformer--tags=['dropout=1.5']--namespace=cmp is invalid: 1 validation error for ModelConfig\ndropout\n  Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than"
+          ],
+          "stderr_tail": []
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/registry.py\", line 2213, in instantiate",
+            "component = component_class(**component_args)",
+            "TypeError: KeyedTask.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/utility/registration.py\", line 371, in import_class_from_string",
+            "target = getattr(target, attribute)",
+            "AttributeError: module 'common.declared' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
+        }
       },
-      "E2": {
-        "stage": "run",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
-          "for i in range(0, n, self.batch_size)",
-          "TypeError: 'str' object cannot be interpreted as an integer"
-        ]
+      "hydra_yaml": {
+        "E1": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error in call to target 'common.declared.Model':",
+            "TypeError(\"Model.__init__() got an unexpected keyword argument 'hiden_size'. Did you mean 'hidden_size'?\")",
+            "full_key: task.model"
+          ]
+        },
+        "E2": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "batch_size",
+            "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]",
+            "full_key: task.loader"
+          ]
+        },
+        "E3": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "dropout",
+            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]",
+            "full_key: task.model"
+          ]
+        },
+        "E4": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "1 validation error for ModelSpec",
+            "Value error, The number of heads must divide the hidden size [type=value_error, input_value={'hidden_size': 100, 'num...ads': 8, 'dropout': 0.1}, input_type=dict]",
+            "full_key: task.model"
+          ]
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "provider=hydra, path=pkg://hydra.conf",
+            "provider=main, path=file://<work>/conf",
+            "provider=schema, path=structured://"
+          ]
+        },
+        "E6": {
+          "stage": "construction",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": [
+            "dropout",
+            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]",
+            "full_key: task.model"
+          ]
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error in call to target 'common.declared.Task':",
+            "TypeError(\"Task.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?\")",
+            "full_key: task"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
+          ]
+        }
       },
-      "E3": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
+      "hydra_structured": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: model.hiden_size",
+            "reference_type=ModelSchema",
+            "object_type=ModelSchema"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: loader.batch_size",
+            "reference_type=LoaderSchema",
+            "object_type=LoaderSchema"
+          ]
+        },
+        "E3": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
+          ]
+        },
+        "E4": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: The number of heads must divide the hidden size"
+          ]
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "provider=hydra, path=pkg://hydra.conf",
+            "provider=main, path=file://<work>/conf",
+            "provider=schema, path=structured://"
+          ]
+        },
+        "E6": {
+          "stage": "load",
+          "runs_completed": 1,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
+          ]
+        },
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: task.epcohs",
+            "reference_type=TaskSchema",
+            "object_type=TaskSchema"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
+          ]
+        }
       },
-      "E4": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
+      "gin": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Model.hiden_size = 128",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
+          ]
+        },
+        "E2": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/gin/utils.py\", line 39, in augment_exception_message_and_reraise",
+            "proxy = ExceptionProxy()",
+            "TypeError: ValidationError.__new__() missing 2 required positional arguments: 'title' and 'line_errors'"
+          ]
+        },
+        "E3": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/gin/utils.py\", line 39, in augment_exception_message_and_reraise",
+            "proxy = ExceptionProxy()",
+            "TypeError: ValidationError.__new__() missing 2 required positional arguments: 'title' and 'line_errors'"
+          ]
+        },
+        "E4": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/gin/utils.py\", line 39, in augment_exception_message_and_reraise",
+            "proxy = ExceptionProxy()",
+            "TypeError: ValidationError.__new__() missing 2 required positional arguments: 'title' and 'line_errors'"
+          ]
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Task.model = @Modl()",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "ValueError: Configurable 'Task' doesn't have a parameter named 'epcohs'.",
+            "In file \"study.gin\", line 3",
+            "Task.epcohs = 5"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 7, in <module>",
+            "gin.external_configurable(components.DataLoder)",
+            "AttributeError: module 'common.declared' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
+        }
       },
-      "E5": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "provider=hydra, path=pkg://hydra.conf",
-          "provider=main, path=file:///tmp/tmpia3b35fd/hydra_yaml/conf",
-          "provider=schema, path=structured://"
-        ]
+      "fiddle": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 195, in signature_binding",
+            "raise TypeError(f'Cannot bind arguments to {fn_or_cls}: {e}') from e",
+            "TypeError: Cannot bind arguments to <class 'common.declared.Model'>: got an unexpected keyword argument 'hiden_size'"
+          ]
+        },
+        "E2": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for LoaderSpec",
+            "batch_size",
+            "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]"
+          ]
+        },
+        "E3": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelSpec",
+            "dropout",
+            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
+          ]
+        },
+        "E4": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)",
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelSpec",
+            "Value error, The number of heads must divide the hidden size [type=value_error, input_value={'hidden_size': 100, 'num...ads': 8, 'dropout': 0.1}, input_type=dict]"
+          ]
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/experiment.py\", line 9, in task_config",
+            "return fdl.Config(Task, loader=loader, model=modl, epochs=2)",
+            "NameError: name 'modl' is not defined. Did you mean: 'model'?"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 320, in validate_param_name",
+            "raise AttributeError(err_msg)",
+            "AttributeError: No parameter named 'epcohs' exists for <class 'common.declared.Task'>; valid parameter names: loader, model, epochs."
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/experiment.py\", line 3, in <module>",
+            "from common.declared import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.declared' (<repository>/common/declared.py)"
+          ]
+        }
       },
-      "E6": {
-        "stage": "not detected",
-        "runs_completed": 2,
-        "rejected": [],
-        "stderr_tail": []
+      "jsonargparse": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.model\":",
+            "Problem with given class_path 'common.declared.Model':",
+            "Option 'hiden_size' is not accepted"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Parser key \"batch_size\":",
+            "1 validation error for constrained-int",
+            "Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='sixteen', input_type=str]"
+          ]
+        },
+        "E3": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Parser key \"dropout\":",
+            "1 validation error for constrained-float",
+            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
+          ]
+        },
+        "E4": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)",
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelSpec",
+            "Value error, The number of heads must divide the hidden size [type=value_error, input_value={'hidden_size': 100, 'num...ads': 8, 'dropout': 0.1}, input_type=dict]"
+          ]
+        },
+        "E5": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.model\":",
+            "Problem with given class_path 'common.declared.Modl':",
+            "module 'common.declared' has no attribute 'Modl'"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "--task.epochs EPOCHS [--config CONFIG]",
+            "tip: For details of accepted options run: child.py --help",
+            "error: Group 'task' does not accept option 'epcohs'"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.loader\":",
+            "Problem with given class_path 'common.declared.DataLoder':",
+            "module 'common.declared' has no attribute 'DataLoder'"
+          ]
+        }
+      },
+      "confection": {
+        "E1": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "task.model -> hidden_size\tmissing required argument: 'hidden_size'",
+            "task.model -> hiden_size\tunexpected argument: 'hiden_size'",
+            "{'@models': 'transformer.v1', 'hiden_size': 128, 'num_heads': 8, 'dropout': 0.1}"
+          ]
+        },
+        "E2": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Config error for 'loader.v1'",
+            "task.loader -> batch_size\tat root: 'sixteen' is not <class 'int'>",
+            "{'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 'sixteen'}"
+          ]
+        },
+        "E3": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelSpec",
+            "dropout",
+            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]"
+          ]
+        },
+        "E4": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)",
+            "pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelSpec",
+            "Value error, The number of heads must divide the hidden size [type=value_error, input_value={'hidden_size': 100, 'num...ads': 8, 'dropout': 0.1}, input_type=dict]"
+          ]
+        },
+        "E5": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "f\"Cant't find '{name}' in registry {current_namespace}. Available names: {available}\"",
+            ")",
+            "catalogue.RegistryError: Cant't find 'transformr.v1' in registry cmp -> models. Available names: transformer.v1"
+          ]
+        },
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Config error for 'task.v1'",
+            "task -> epcohs\tunexpected argument: 'epcohs'",
+            "{'epcohs': 5, 'loader': {'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 16}, 'model': {'@models': 'transformer.v1', 'hidden_size': 64, 'num_heads': 8, 'dropout': 0.1}, '@tasks': 'task.v1', 'epochs': 2}"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/registered.py\", line 15, in <module>",
+            "from common.declared import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.declared' (<repository>/common/declared.py)"
+          ]
+        }
       }
-    },
-    "hydra_structured": {
-      "E1": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "Key 'hiden_size' not in 'ModelSchema'",
-          "full_key: model.hiden_size",
-          "object_type=ModelSchema"
-        ]
-      },
-      "E2": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "Value 'sixteen' of type 'str' could not be converted to Integer",
-          "full_key: loader.batch_size",
-          "object_type=LoaderSchema"
-        ]
-      },
-      "E3": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E4": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E5": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "provider=hydra, path=pkg://hydra.conf",
-          "provider=main, path=file:///tmp/tmpnsk27qo7/hydra_structured/conf",
-          "provider=schema, path=structured://"
-        ]
-      },
-      "E6": {
-        "stage": "not detected",
-        "runs_completed": 2,
-        "rejected": [],
-        "stderr_tail": []
-      }
-    },
-    "gin": {
-      "E1": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "ValueError: Configurable 'Model' doesn't have a parameter named 'hiden_size'.",
-          "In file \"config.gin\", line 4",
-          "Model.hiden_size = 128"
-        ]
-      },
-      "E2": {
-        "stage": "run",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
-          "for i in range(0, n, self.batch_size)",
-          "TypeError: 'str' object cannot be interpreted as an integer"
-        ]
-      },
-      "E3": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E4": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E5": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "ValueError: No configurable matching reference '@Modl()'.",
-          "In file \"config.gin\", line 9",
-          "Task.model = @Modl()"
-        ]
-      },
-      "E6": null
-    },
-    "fiddle": {
-      "E1": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "File \"/home/fruggeri/repositories/cinnamon-comparisons/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 195, in signature_binding",
-          "raise TypeError(f'Cannot bind arguments to {fn_or_cls}: {e}') from e",
-          "TypeError: Cannot bind arguments to <class 'common.components.Model'>: got an unexpected keyword argument 'hiden_size'"
-        ]
-      },
-      "E2": {
-        "stage": "run",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "File \"/home/fruggeri/repositories/cinnamon-comparisons/common/components.py\", line 19, in batches",
-          "for i in range(0, n, self.batch_size)",
-          "TypeError: 'str' object cannot be interpreted as an integer"
-        ]
-      },
-      "E3": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E4": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E5": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "File \"/tmp/tmpg9nc6821/fiddle/experiment.py\", line 9, in task_config",
-          "return fdl.Config(Task, loader=loader, model=modl, epochs=2)",
-          "NameError: name 'modl' is not defined. Did you mean: 'model'?"
-        ]
-      },
-      "E6": null
-    },
-    "jsonargparse": {
-      "E1": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "error: Parser key \"task.model\":",
-          "Problem with given class_path 'common.components.Model':",
-          "Option 'hiden_size' is not accepted"
-        ]
-      },
-      "E2": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "Problem with given class_path 'common.components.DataLoader':",
-          "Parser key \"batch_size\":",
-          "Expected a <class 'int'>. Got value: sixteen"
-        ]
-      },
-      "E3": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E4": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E5": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "error: Parser key \"task.model\":",
-          "Problem with given class_path 'common.components.Modl':",
-          "module 'common.components' has no attribute 'Modl'"
-        ]
-      },
-      "E6": null
-    },
-    "confection": {
-      "E1": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "task.model -> hidden_size\tmissing required argument: 'hidden_size'",
-          "task.model -> hiden_size\tunexpected argument: 'hiden_size'",
-          "{'@models': 'transformer.v1', 'hiden_size': 128, 'num_heads': 8, 'dropout': 0.1}"
-        ]
-      },
-      "E2": {
-        "stage": "load",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "Config error for 'loader.v1'",
-          "task.loader -> batch_size\tat root: 'sixteen' is not <class 'int'>",
-          "{'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 'sixteen'}"
-        ]
-      },
-      "E3": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E4": {
-        "stage": "not detected",
-        "runs_completed": 1,
-        "rejected": [],
-        "stderr_tail": []
-      },
-      "E5": {
-        "stage": "build",
-        "runs_completed": 0,
-        "rejected": [],
-        "stderr_tail": [
-          "f\"Cant't find '{name}' in registry {current_namespace}. Available names: {available}\"",
-          ")",
-          "catalogue.RegistryError: Cant't find 'transformr.v1' in registry cmp -> models. Available names: transformer.v1"
-        ]
-      },
-      "E6": null
     }
   }
 }

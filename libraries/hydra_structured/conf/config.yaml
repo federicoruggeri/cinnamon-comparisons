@@ -1,4 +1,5 @@
 defaults:
+  - config_schema
   - loader: default
   - model: transformer
   - _self_
