@@ -7,16 +7,17 @@ produces N pipeline configurations. The timed region starts after imports and en
 when every configuration is produced and validated, before any component is
 constructed:
 
-- cinnamon: `Registry.build` on a copy of `frameworks/cinnamon` whose dropout
+- cinnamon: `Registry.build` on a copy of `libraries/cinnamon` whose dropout
   declares N - 1 variants next to its default, which derives N task keys and
   validates their ranges and condition;
 - Hydra (YAML) and Hydra (structured): one `compose` call per dropout value on the
-  configuration of `frameworks/hydra_*`. This is the composition each multirun job
-  performs before construction; launching jobs is excluded, so the figure is a
-  lower bound for a multirun.
+  configuration of `libraries/hydra_*`, followed for Hydra (structured) by
+  `OmegaConf.to_object`, which runs the range and condition checks of its schemas.
+  This is the work each multirun job performs before construction. Launching jobs
+  is excluded, so the time is a lower bound for a multirun.
 
-Gin, Fiddle, jsonargparse, and Confection are not timed, since the companion
-implementations exercise no sweep for them.
+Gin, Fiddle, jsonargparse, and Confection are not timed, since their
+implementations run no sweep.
 
 Every measurement runs in a fresh process, and the median of the repetitions is
 reported.
@@ -63,25 +64,30 @@ HYDRA_CHILD = """
 import json, sys, time
 from pathlib import Path
 from hydra import compose, initialize_config_dir
+from omegaconf import OmegaConf
 values = json.loads(sys.argv[1])
-if Path("schema.py").exists():
+structured = Path("schema.py").exists()
+if structured:
     from schema import store
     store()
 with initialize_config_dir(config_dir=str(Path("conf").resolve()), version_base=None):
     start = time.perf_counter()
     configs = [compose(config_name="config", overrides=[f"model.dropout={v}"]) for v in values]
+    if structured:
+        for config in configs:
+            OmegaConf.to_object(config)
     elapsed = time.perf_counter() - start
 assert [c.model.dropout for c in configs] == values
 print(json.dumps({"seconds": elapsed, "configurations": len(configs)}))
 """
 
 
-def measure(framework: str, n: int) -> dict:
+def measure(library: str, n: int) -> dict:
     values = dropouts(n)
     with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp) / framework
-        shutil.copytree(ROOT / "frameworks" / framework, work)
-        if framework == "cinnamon":
+        work = Path(tmp) / library
+        shutil.copytree(ROOT / "libraries" / library, work)
+        if library == "cinnamon":
             pipeline = work / "configurations" / "pipeline.py"
             old = "Param(0.1, ge=0, lt=1)"
             text = pipeline.read_text()
@@ -96,14 +102,14 @@ def measure(framework: str, n: int) -> dict:
             proc = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True,
                                   timeout=600, check=True)
             runs.append(json.loads(proc.stdout.strip().splitlines()[-1]))
-    assert all(r["configurations"] == n for r in runs), (framework, n, runs)
+    assert all(r["configurations"] == n for r in runs), (library, n, runs)
     seconds = statistics.median(r["seconds"] for r in runs)
     return {"configurations": n, "median_seconds": seconds, "ms_per_configuration": 1000 * seconds / n}
 
 
 def main() -> None:
-    frameworks = ("cinnamon", "hydra_yaml", "hydra_structured")
-    results = {f: [measure(f, n) for n in SIZES] for f in frameworks}
+    libraries = ("cinnamon", "hydra_yaml", "hydra_structured")
+    results = {library: [measure(library, n) for n in SIZES] for library in libraries}
     record = {
         "environment": environment(),
         "repetitions": REPETITIONS,

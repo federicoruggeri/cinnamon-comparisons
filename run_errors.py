@@ -1,4 +1,4 @@
-"""Inject every error into every framework and record where it is caught.
+"""Inject every error into every implementation and record where it is caught.
 
     python run_errors.py
 
@@ -8,11 +8,12 @@ declared setup each implementation configures the subclasses of
 `common/declared.py`, which declare and validate the ranges and the condition of
 the cinnamon configurations, so every library receives the same declarations.
 
-Each case runs in a fresh copy of the framework's directory and a fresh process.
-The child writes a marker after each stage: `loaded` (configuration parsed and
-resolved, no component constructed), `built` (components constructed) and `ran`.
-cinnamon also writes `rejected` when resolution excludes a configuration and
-states why. The first stage without its marker is where the error was caught.
+Each case runs in a fresh copy of the implementation directory and a fresh
+process. The child writes a marker after each stage: `loaded` (configuration
+parsed and resolved, no component constructed), `built` (components constructed)
+and `ran`. cinnamon also writes `rejected` when resolution excludes a
+configuration, with the reason. The first stage without its marker is the stage
+that caught the error: `load`, `construction`, or `run`.
 """
 
 import importlib.metadata
@@ -51,10 +52,10 @@ def scrub(line: str, work: Path) -> str:
     return line
 
 
-def run_case(framework: str, mutation, setup: str = "plain") -> dict:
+def run_case(library: str, mutation, setup: str = "plain") -> dict:
     with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp) / framework
-        shutil.copytree(ROOT / "frameworks" / framework, work)
+        work = Path(tmp) / library
+        shutil.copytree(ROOT / "libraries" / library, work)
         if setup == "declared":
             for path in work.rglob("*"):
                 if path.suffix in SOURCE_SUFFIXES:
@@ -62,7 +63,7 @@ def run_case(framework: str, mutation, setup: str = "plain") -> dict:
             mutation = [(file, declare(old), declare(new)) for file, old, new in mutation]
         for file, old, new in mutation:
             text = (work / file).read_text()
-            assert text.count(old) == 1, f"{framework}: {old!r} not unique in {file}"
+            assert text.count(old) == 1, f"{library}: {old!r} not unique in {file}"
             (work / file).write_text(text.replace(old, new))
         events = work / "events.jsonl"
         env = {**os.environ, "EVENTS": str(events), "PYTHONPATH": f"{ROOT}:{work}"}
@@ -80,7 +81,7 @@ def run_case(framework: str, mutation, setup: str = "plain") -> dict:
     elif names.count("built") > ran:
         stage = "run"
     elif names.count("loaded") > names.count("built"):
-        stage = "build"
+        stage = "construction"
     else:
         stage = "load"
     noise = ("HYDRA_FULL_ERROR", "errors.pydantic.dev", "^")
@@ -112,17 +113,18 @@ def environment() -> dict:
 
 
 def table(results: dict) -> list[str]:
-    lines = ["| Framework | " + " | ".join(ERRORS) + " |", "|" + "---|" * (len(ERRORS) + 1)]
-    for framework, row in results.items():
+    lines = ["| Library | " + " | ".join(ERRORS) + " |", "|" + "---|" * (len(ERRORS) + 1)]
+    for library, row in results.items():
         cells = []
         for error, r in row.items():
             if r is None:
                 cells.append("n.a.")
-            elif error == "E6" and r["stage"] != "load":
-                cells.append(f"{r['stage']}, {r['runs_completed']} runs completed")
+            elif error == "E6":
+                runs = r["runs_completed"]
+                cells.append(f"{r['stage']}, {runs} run{'s' if runs != 1 else ''} completed")
             else:
                 cells.append(r["stage"])
-        lines.append(f"| {framework} | " + " | ".join(cells) + " |")
+        lines.append(f"| {library} | " + " | ".join(cells) + " |")
     return lines
 
 
@@ -130,15 +132,15 @@ def main() -> None:
     results = {}
     for setup in SETUPS:
         results[setup] = {}
-        for framework, cases in MUTATIONS.items():
-            baseline = run_case(framework, [], setup)
-            assert baseline["stage"] == "not detected", (setup, framework, baseline)
-            results[setup][framework] = {
-                error: (run_case(framework, cases[error], setup) if cases[error] is not None else None)
+        for library, cases in MUTATIONS.items():
+            baseline = run_case(library, [], setup)
+            assert baseline["stage"] == "not detected", (setup, library, baseline)
+            results[setup][library] = {
+                error: (run_case(library, cases[error], setup) if cases[error] is not None else None)
                 for error in ERRORS
             }
-            stages = {e: (r or {}).get("stage", "n.a.") for e, r in results[setup][framework].items()}
-            print(setup, framework, stages)
+            stages = {e: (r or {}).get("stage", "n.a.") for e, r in results[setup][library].items()}
+            print(setup, library, stages)
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "errors.json").write_text(
         json.dumps({"environment": environment(), "results": results}, indent=2) + "\n"

@@ -72,11 +72,31 @@
             "Dependency name=transformer--tags=['dropout=1.5']--namespace=cmp is invalid: 1 validation error for ModelConfig\ndropout\n  Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than"
           ],
           "stderr_tail": []
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/registry.py\", line 2213, in instantiate",
+            "component = component_class(**component_args)",
+            "TypeError: KeyedTask.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/utility/registration.py\", line 371, in import_class_from_string",
+            "target = getattr(target, attribute)",
+            "AttributeError: module 'common.components' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
         }
       },
       "hydra_yaml": {
         "E1": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -122,6 +142,25 @@
           "runs_completed": 2,
           "rejected": [],
           "stderr_tail": []
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error in call to target 'common.components.Task':",
+            "TypeError(\"Task.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?\")",
+            "full_key: task"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
+          ]
         }
       },
       "hydra_structured": {
@@ -130,8 +169,8 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "Key 'hiden_size' not in 'ModelSchema'",
             "full_key: model.hiden_size",
+            "reference_type=ModelSchema",
             "object_type=ModelSchema"
           ]
         },
@@ -140,22 +179,30 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "Value 'sixteen' of type 'str' could not be converted to Integer",
             "full_key: loader.batch_size",
+            "reference_type=LoaderSchema",
             "object_type=LoaderSchema"
           ]
         },
         "E3": {
-          "stage": "not detected",
-          "runs_completed": 1,
+          "stage": "load",
+          "runs_completed": 0,
           "rejected": [],
-          "stderr_tail": []
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
+          ]
         },
         "E4": {
-          "stage": "not detected",
-          "runs_completed": 1,
+          "stage": "load",
+          "runs_completed": 0,
           "rejected": [],
-          "stderr_tail": []
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: The number of heads must divide the hidden size"
+          ]
         },
         "E5": {
           "stage": "load",
@@ -168,10 +215,33 @@
           ]
         },
         "E6": {
-          "stage": "not detected",
-          "runs_completed": 2,
+          "stage": "load",
+          "runs_completed": 1,
           "rejected": [],
-          "stderr_tail": []
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
+          ]
+        },
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: task.epcohs",
+            "reference_type=TaskSchema",
+            "object_type=TaskSchema"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
+          ]
         }
       },
       "gin": {
@@ -180,9 +250,9 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "ValueError: Configurable 'Model' doesn't have a parameter named 'hiden_size'.",
-            "In file \"config.gin\", line 4",
-            "Model.hiden_size = 128"
+            "Model.hiden_size = 128",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
           ]
         },
         "E2": {
@@ -212,12 +282,32 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "ValueError: No configurable matching reference '@Modl()'.",
-            "In file \"config.gin\", line 9",
-            "Task.model = @Modl()"
+            "Task.model = @Modl()",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "ValueError: Configurable 'Task' doesn't have a parameter named 'epcohs'.",
+            "In file \"study.gin\", line 3",
+            "Task.epcohs = 5"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 7, in <module>",
+            "gin.external_configurable(components.DataLoder)",
+            "AttributeError: module 'common.components' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
+        }
       },
       "fiddle": {
         "E1": {
@@ -262,7 +352,27 @@
             "NameError: name 'modl' is not defined. Did you mean: 'model'?"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 320, in validate_param_name",
+            "raise AttributeError(err_msg)",
+            "AttributeError: No parameter named 'epcohs' exists for <class 'common.components.Task'>; valid parameter names: loader, model, epochs."
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/experiment.py\", line 3, in <module>",
+            "from common.components import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.components' (<repository>/common/components.py)"
+          ]
+        }
       },
       "jsonargparse": {
         "E1": {
@@ -307,7 +417,27 @@
             "module 'common.components' has no attribute 'Modl'"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "--task.epochs EPOCHS [--config CONFIG]",
+            "tip: For details of accepted options run: child.py --help",
+            "error: Group 'task' does not accept option 'epcohs'"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.loader\":",
+            "Problem with given class_path 'common.components.DataLoder':",
+            "module 'common.components' has no attribute 'DataLoder'"
+          ]
+        }
       },
       "confection": {
         "E1": {
@@ -343,7 +473,7 @@
           "stderr_tail": []
         },
         "E5": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -352,7 +482,27 @@
             "catalogue.RegistryError: Cant't find 'transformr.v1' in registry cmp -> models. Available names: transformer.v1"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Config error for 'task.v1'",
+            "task -> epcohs\tunexpected argument: 'epcohs'",
+            "{'epcohs': 5, 'loader': {'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 16}, 'model': {'@models': 'transformer.v1', 'hidden_size': 64, 'num_heads': 8, 'dropout': 0.1}, '@tasks': 'task.v1', 'epochs': 2}"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/registered.py\", line 15, in <module>",
+            "from common.components import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.components' (<repository>/common/components.py)"
+          ]
+        }
       }
     },
     "declared": {
@@ -412,11 +562,31 @@
             "Dependency name=transformer--tags=['dropout=1.5']--namespace=cmp is invalid: 1 validation error for ModelConfig\ndropout\n  Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than"
           ],
           "stderr_tail": []
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/registry.py\", line 2213, in instantiate",
+            "component = component_class(**component_args)",
+            "TypeError: KeyedTask.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/cinnamon/utility/registration.py\", line 371, in import_class_from_string",
+            "target = getattr(target, attribute)",
+            "AttributeError: module 'common.declared' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
         }
       },
       "hydra_yaml": {
         "E1": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -426,7 +596,7 @@
           ]
         },
         "E2": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -436,7 +606,7 @@
           ]
         },
         "E3": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -446,7 +616,7 @@
           ]
         },
         "E4": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -466,13 +636,32 @@
           ]
         },
         "E6": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 1,
           "rejected": [],
           "stderr_tail": [
             "dropout",
             "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]",
             "full_key: task.model"
+          ]
+        },
+        "E7": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error in call to target 'common.declared.Task':",
+            "TypeError(\"Task.__init__() got an unexpected keyword argument 'epcohs'. Did you mean 'epochs'?\")",
+            "full_key: task"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
           ]
         }
       },
@@ -482,8 +671,8 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "Key 'hiden_size' not in 'ModelSchema'",
             "full_key: model.hiden_size",
+            "reference_type=ModelSchema",
             "object_type=ModelSchema"
           ]
         },
@@ -492,29 +681,29 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "Value 'sixteen' of type 'str' could not be converted to Integer",
             "full_key: loader.batch_size",
+            "reference_type=LoaderSchema",
             "object_type=LoaderSchema"
           ]
         },
         "E3": {
-          "stage": "build",
+          "stage": "load",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "dropout",
-            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]",
-            "full_key: task.model"
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
           ]
         },
         "E4": {
-          "stage": "build",
+          "stage": "load",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "1 validation error for ModelSpec",
-            "Value error, The number of heads must divide the hidden size [type=value_error, input_value={'hidden_size': 100, 'num...ads': 8, 'dropout': 0.1}, input_type=dict]",
-            "full_key: task.model"
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: The number of heads must divide the hidden size"
           ]
         },
         "E5": {
@@ -528,13 +717,32 @@
           ]
         },
         "E6": {
-          "stage": "build",
+          "stage": "load",
           "runs_completed": 1,
           "rejected": [],
           "stderr_tail": [
-            "dropout",
-            "Input should be less than 1 [type=less_than, input_value=1.5, input_type=float]",
-            "full_key: task.model"
+            "File \"<work>/child.py\", line 16, in main",
+            "OmegaConf.to_object(cfg)",
+            "ValueError: dropout must be in [0, 1)"
+          ]
+        },
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "full_key: task.epcohs",
+            "reference_type=TaskSchema",
+            "object_type=TaskSchema"
+          ]
+        },
+        "E8": {
+          "stage": "construction",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Error executing job with overrides: []",
+            "full_key: task.loader"
           ]
         }
       },
@@ -544,13 +752,13 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "ValueError: Configurable 'Model' doesn't have a parameter named 'hiden_size'.",
-            "In file \"config.gin\", line 4",
-            "Model.hiden_size = 128"
+            "Model.hiden_size = 128",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
           ]
         },
         "E2": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -560,7 +768,7 @@
           ]
         },
         "E3": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -570,7 +778,7 @@
           ]
         },
         "E4": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -584,12 +792,32 @@
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
-            "ValueError: No configurable matching reference '@Modl()'.",
-            "In file \"config.gin\", line 9",
-            "Task.model = @Modl()"
+            "Task.model = @Modl()",
+            "In file \"study.gin\", line 1",
+            "include 'config.gin'"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "ValueError: Configurable 'Task' doesn't have a parameter named 'epcohs'.",
+            "In file \"study.gin\", line 3",
+            "Task.epcohs = 5"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/child.py\", line 7, in <module>",
+            "gin.external_configurable(components.DataLoder)",
+            "AttributeError: module 'common.declared' has no attribute 'DataLoder'. Did you mean: 'DataLoader'?"
+          ]
+        }
       },
       "fiddle": {
         "E1": {
@@ -603,7 +831,7 @@
           ]
         },
         "E2": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -613,7 +841,7 @@
           ]
         },
         "E3": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -623,7 +851,7 @@
           ]
         },
         "E4": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -642,7 +870,27 @@
             "NameError: name 'modl' is not defined. Did you mean: 'model'?"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<repository>/.venv/lib/python3.13/site-packages/fiddle/_src/signatures.py\", line 320, in validate_param_name",
+            "raise AttributeError(err_msg)",
+            "AttributeError: No parameter named 'epcohs' exists for <class 'common.declared.Task'>; valid parameter names: loader, model, epochs."
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/experiment.py\", line 3, in <module>",
+            "from common.declared import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.declared' (<repository>/common/declared.py)"
+          ]
+        }
       },
       "jsonargparse": {
         "E1": {
@@ -676,7 +924,7 @@
           ]
         },
         "E4": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -695,7 +943,27 @@
             "module 'common.declared' has no attribute 'Modl'"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "--task.epochs EPOCHS [--config CONFIG]",
+            "tip: For details of accepted options run: child.py --help",
+            "error: Group 'task' does not accept option 'epcohs'"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "error: Parser key \"task.loader\":",
+            "Problem with given class_path 'common.declared.DataLoder':",
+            "module 'common.declared' has no attribute 'DataLoder'"
+          ]
+        }
       },
       "confection": {
         "E1": {
@@ -719,7 +987,7 @@
           ]
         },
         "E3": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -729,7 +997,7 @@
           ]
         },
         "E4": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -739,7 +1007,7 @@
           ]
         },
         "E5": {
-          "stage": "build",
+          "stage": "construction",
           "runs_completed": 0,
           "rejected": [],
           "stderr_tail": [
@@ -748,7 +1016,27 @@
             "catalogue.RegistryError: Cant't find 'transformr.v1' in registry cmp -> models. Available names: transformer.v1"
           ]
         },
-        "E6": null
+        "E6": null,
+        "E7": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "Config error for 'task.v1'",
+            "task -> epcohs\tunexpected argument: 'epcohs'",
+            "{'epcohs': 5, 'loader': {'@loaders': 'loader.v1', 'folder': 'data/', 'batch_size': 16}, 'model': {'@models': 'transformer.v1', 'hidden_size': 64, 'num_heads': 8, 'dropout': 0.1}, '@tasks': 'task.v1', 'epochs': 2}"
+          ]
+        },
+        "E8": {
+          "stage": "load",
+          "runs_completed": 0,
+          "rejected": [],
+          "stderr_tail": [
+            "File \"<work>/registered.py\", line 15, in <module>",
+            "from common.declared import DataLoder, Model, Task",
+            "ImportError: cannot import name 'DataLoder' from 'common.declared' (<repository>/common/declared.py)"
+          ]
+        }
       }
     }
   }

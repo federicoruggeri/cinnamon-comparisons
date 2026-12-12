@@ -1,5 +1,5 @@
 | Library | N=10 | N=100 | N=1000 |
 |---|---|---|---|
-| cinnamon | 8 ms (0.76 ms/config) | 42 ms (0.42 ms/config) | 634 ms (0.63 ms/config) |
-| hydra_yaml | 251 ms (25.12 ms/config) | 2417 ms (24.17 ms/config) | 24424 ms (24.42 ms/config) |
-| hydra_structured | 268 ms (26.79 ms/config) | 2598 ms (25.98 ms/config) | 26472 ms (26.47 ms/config) |
+| cinnamon | 8 ms (0.83 ms/config) | 43 ms (0.43 ms/config) | 662 ms (0.66 ms/config) |
+| hydra_yaml | 261 ms (26.06 ms/config) | 2544 ms (25.44 ms/config) | 25585 ms (25.59 ms/config) |
+| hydra_structured | 299 ms (29.90 ms/config) | 2869 ms (28.69 ms/config) | 29030 ms (29.03 ms/config) |

@@ -19,52 +19,52 @@
     "cinnamon": [
       {
         "configurations": 10,
-        "median_seconds": 0.007611051001731539,
-        "ms_per_configuration": 0.7611051001731539
+        "median_seconds": 0.008333599000252434,
+        "ms_per_configuration": 0.8333599000252434
       },
       {
         "configurations": 100,
-        "median_seconds": 0.04183986100179027,
-        "ms_per_configuration": 0.4183986100179027
+        "median_seconds": 0.042630215000826865,
+        "ms_per_configuration": 0.42630215000826865
       },
       {
         "configurations": 1000,
-        "median_seconds": 0.6341850949975196,
-        "ms_per_configuration": 0.6341850949975196
+        "median_seconds": 0.6616237889993499,
+        "ms_per_configuration": 0.6616237889993499
       }
     ],
     "hydra_yaml": [
       {
         "configurations": 10,
-        "median_seconds": 0.25119859199912753,
-        "ms_per_configuration": 25.119859199912753
+        "median_seconds": 0.26056402300127957,
+        "ms_per_configuration": 26.056402300127957
       },
       {
         "configurations": 100,
-        "median_seconds": 2.4167741460005345,
-        "ms_per_configuration": 24.167741460005345
+        "median_seconds": 2.5437528519996704,
+        "ms_per_configuration": 25.437528519996704
       },
       {
         "configurations": 1000,
-        "median_seconds": 24.4237351160009,
-        "ms_per_configuration": 24.4237351160009
+        "median_seconds": 25.585251532998882,
+        "ms_per_configuration": 25.585251532998882
       }
     ],
     "hydra_structured": [
       {
         "configurations": 10,
-        "median_seconds": 0.2678820959990844,
-        "ms_per_configuration": 26.78820959990844
+        "median_seconds": 0.29899123500035785,
+        "ms_per_configuration": 29.899123500035785
       },
       {
         "configurations": 100,
-        "median_seconds": 2.5975800460000755,
-        "ms_per_configuration": 25.975800460000755
+        "median_seconds": 2.8686202469998534,
+        "ms_per_configuration": 28.686202469998534
       },
       {
         "configurations": 1000,
-        "median_seconds": 26.471699421002995,
-        "ms_per_configuration": 26.471699421002995
+        "median_seconds": 29.02999221200116,
+        "ms_per_configuration": 29.02999221200116
       }
     ]
   }

@@ -1,4 +1,4 @@
-"""Stage markers written by each framework's child process."""
+"""Stage markers written by the child process of each implementation."""
 
 import json
 import os
